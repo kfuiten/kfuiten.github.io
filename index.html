@@ -1,0 +1,179 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+  .ws { padding: 1.5rem 2rem; max-width: 780px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: var(--color-text-secondary); margin-bottom: 2rem; }
+  .section { margin-bottom: 2rem; }
+  .section-title { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px; }
+  .section-num { width: 22px; height: 22px; border-radius: 50%; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-secondary); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; color: var(--color-text-primary); flex-shrink: 0; }
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem 1.5rem; }
+
+  .ref-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .ref-label { font-size: 12px; font-weight: 500; padding: 5px 10px; border-radius: 6px; margin-bottom: 10px; text-align: center; }
+  .contrast .ref-label { background: #E6F1FB; color: #0C447C; }
+  .support .ref-label { background: #EAF3DE; color: #27500A; }
+  .cause .ref-label { background: #FAEEDA; color: #633806; }
+  .ref-words { display: flex; flex-direction: column; gap: 4px; }
+  .ref-word { font-size: 13px; color: var(--color-text-primary); padding: 3px 10px; border-radius: 4px; border: 0.5px solid var(--color-border-tertiary); background: var(--color-background-secondary); text-align: center; }
+
+  .sort-bank { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1rem; min-height: 44px; padding: 10px; border: 0.5px dashed var(--color-border-secondary); border-radius: var(--border-radius-md); }
+  .sort-zones { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .sort-zone { min-height: 80px; border-radius: var(--border-radius-md); padding: 8px; }
+  .contrast-zone { border: 0.5px solid #B5D4F4; background: #E6F1FB33; }
+  .support-zone { border: 0.5px solid #C0DD97; background: #EAF3DE33; }
+  .cause-zone { border: 0.5px solid #FAC775; background: #FAEEDA33; }
+  .zone-label { font-size: 11px; font-weight: 500; margin-bottom: 6px; }
+  .contrast-zone .zone-label { color: #185FA5; }
+  .support-zone .zone-label { color: #3B6D11; }
+  .cause-zone .zone-label { color: #854F0B; }
+  .chip { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 20px; font-size: 13px; cursor: grab; user-select: none; background: var(--color-background-primary); border: 0.5px solid var(--color-border-secondary); color: var(--color-text-primary); transition: transform 0.1s; }
+  .chip:active { transform: scale(0.96); cursor: grabbing; }
+  .chip.correct { border-color: #1D9E75; }
+  .chip.wrong { border-color: #D85A30; }
+
+  .fill-list { display: flex; flex-direction: column; gap: 10px; }
+  .fill-item { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--color-text-primary); line-height: 1.6; flex-wrap: wrap; }
+  .fill-item .blank { border: none; border-bottom: 1.5px solid var(--color-border-secondary); background: transparent; font-size: 14px; color: var(--color-text-primary); font-family: var(--font-sans); width: 120px; padding: 2px 4px; outline: none; transition: border-color 0.2s; }
+  .fill-item .blank:focus { border-color: var(--color-border-primary); }
+  .fill-item .blank.correct { border-color: #1D9E75; color: #0F6E56; }
+  .fill-item .blank.wrong { border-color: #D85A30; color: #993C1D; }
+  .hint { font-size: 11px; color: var(--color-text-tertiary); margin-top: 1px; }
+
+  .match-select { border: 0.5px solid var(--color-border-secondary); border-radius: 6px; background: var(--color-background-secondary); font-size: 13px; color: var(--color-text-primary); font-family: var(--font-sans); padding: 4px 6px; }
+  .match-select.correct { border-color: #1D9E75; background: #E1F5EE; color: #085041; }
+  .match-select.wrong { border-color: #D85A30; background: #FAECE7; color: #712B13; }
+
+  .btn-row { display: flex; gap: 8px; margin-top: 1rem; align-items: center; }
+  .btn { padding: 7px 16px; border-radius: var(--border-radius-md); font-size: 13px; cursor: pointer; font-family: var(--font-sans); }
+  .btn-check { background: var(--color-background-primary); border: 0.5px solid var(--color-border-secondary); color: var(--color-text-primary); }
+  .btn-check:hover { background: var(--color-background-secondary); }
+  .btn-reset { background: transparent; border: none; color: var(--color-text-secondary); font-size: 13px; cursor: pointer; padding: 7px 8px; }
+  .btn-reset:hover { color: var(--color-text-primary); }
+  .score-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 5px 12px; border-radius: 20px; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); color: var(--color-text-secondary); }
+  .score-badge.perfect { background: #E1F5EE; border-color: #5DCAA5; color: #085041; }
+</style>
+
+<div class="ws">
+  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Linking words worksheet with sorting, fill-in-the-blank, and matching exercises</h2>
+
+  <h1>Linking words</h1>
+  <p class="subtitle">Three activities to help you remember contrasting, supporting, and cause/effect words.</p>
+
+  <div class="section">
+    <div class="section-title"><span class="section-num">☆</span> Reference — keep this visible as you work</div>
+    <div class="card">
+      <div class="ref-grid">
+        <div class="ref-col contrast">
+          <div class="ref-label">Contrasting</div>
+          <div class="ref-words">
+            <div class="ref-word">although</div><div class="ref-word">but</div><div class="ref-word">even though</div><div class="ref-word">despite</div><div class="ref-word">yet</div><div class="ref-word">rather than</div><div class="ref-word">instead</div><div class="ref-word">however</div>
+          </div>
+        </div>
+        <div class="ref-col support">
+          <div class="ref-label">Supporting</div>
+          <div class="ref-words">
+            <div class="ref-word">and</div><div class="ref-word">as well as</div><div class="ref-word">also</div>
+          </div>
+        </div>
+        <div class="ref-col cause">
+          <div class="ref-label">Cause / Effect</div>
+          <div class="ref-words">
+            <div class="ref-word">because</div><div class="ref-word">since</div><div class="ref-word">therefore</div><div class="ref-word">consequently</div><div class="ref-word">if</div><div class="ref-word">thus</div><div class="ref-word">so</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="section-num">1</span> Sort the words — drag each word into the right column</div>
+    <div class="card">
+      <div class="sort-bank" id="bank"></div>
+      <div class="sort-zones">
+        <div class="sort-zone contrast-zone" id="zone-contrast" ondragover="allowDrop(event)" ondrop="drop(event,'contrast')"><div class="zone-label">Contrasting</div></div>
+        <div class="sort-zone support-zone" id="zone-support" ondragover="allowDrop(event)" ondrop="drop(event,'support')"><div class="zone-label">Supporting</div></div>
+        <div class="sort-zone cause-zone" id="zone-cause" ondragover="allowDrop(event)" ondrop="drop(event,'cause')"><div class="zone-label">Cause / Effect</div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkSort()">Check answers</button>
+        <button class="btn-reset" onclick="resetSort()"><i class="ti ti-refresh" aria-hidden="true"></i> Reset</button>
+        <span id="sort-score" class="score-badge" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="section-num">2</span> Fill in the blank — choose the best linking word</div>
+    <div class="card">
+      <div class="fill-list" id="fill-list"></div>
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkFill()">Check answers</button>
+        <button class="btn-reset" onclick="resetFill()"><i class="ti ti-refresh" aria-hidden="true"></i> Reset</button>
+        <span id="fill-score" class="score-badge" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="section-num">3</span> Match the meaning — pick the right category</div>
+    <div class="card">
+      <div class="fill-list" id="match-list"></div>
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkMatch()">Check answers</button>
+        <button class="btn-reset" onclick="resetMatch()"><i class="ti ti-refresh" aria-hidden="true"></i> Reset</button>
+        <span id="match-score" class="score-badge" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const WORDS={contrast:['although','but','even though','despite','yet','rather than','instead','however'],support:['and','as well as','also'],cause:['because','since','therefore','consequently','if','thus','so']};
+
+function getCategory(w){
+  const v=w.toLowerCase().trim();
+  if(WORDS.contrast.map(x=>x.toLowerCase()).includes(v)) return 'contrast';
+  if(WORDS.support.map(x=>x.toLowerCase()).includes(v)) return 'support';
+  if(WORDS.cause.map(x=>x.toLowerCase()).includes(v)) return 'cause';
+  return null;
+}
+
+const FILL_QS=[
+  {before:'She studied hard,',after:'she passed the exam.',hint:'(cause/effect)',category:'cause'},
+  {before:'He was tired,',after:'he kept working.',hint:'(contrasting)',category:'contrast'},
+  {before:'I like coffee',after:'tea.',hint:'(supporting)',category:'support'},
+  {before:'',after:"it was raining, we went for a walk.",hint:'(contrasting)',category:'contrast'},
+  {before:'She missed the bus',after:'she woke up late.',hint:'(cause/effect)',category:'cause'},
+  {before:'He chose the bus',after:'driving.',hint:'(contrasting)',category:'contrast'},
+  {before:'The price is high;',after:'sales have dropped.',hint:'(cause/effect)',category:'cause'},
+  {before:'',after:'she disagreed, she stayed quiet.',hint:'(contrasting)',category:'contrast'},
+  {before:'',after:'you are here, let us begin.',hint:'(cause/effect)',category:'cause'},
+  {before:'She likes hiking',after:'swimming.',hint:'(supporting)',category:'support'},
+];
+
+const MATCH_QS=[{word:'despite',answer:'contrast'},{word:'consequently',answer:'cause'},{word:'also',answer:'support'},{word:'even though',answer:'contrast'},{word:'thus',answer:'cause'},{word:'if',answer:'cause'},{word:'rather than',answer:'contrast'},{word:'so',answer:'cause'},{word:'and',answer:'support'},{word:'however',answer:'contrast'},{word:'instead',answer:'contrast'},{word:'since',answer:'cause'}];
+
+function shuffle(arr){return[...arr].sort(()=>Math.random()-0.5);}
+const allSortWords=[...WORDS.contrast,...WORDS.support,...WORDS.cause];
+let sortState={};
+function initSort(){sortState={};allSortWords.forEach(w=>sortState[w]='bank');renderSort();}
+function renderSort(){const bank=document.getElementById('bank');bank.innerHTML='';['zone-contrast','zone-support','zone-cause'].forEach(id=>{const z=document.getElementById(id);Array.from(z.querySelectorAll('.chip')).forEach(c=>z.removeChild(c));});document.getElementById('sort-score').style.display='none';shuffle(allSortWords).forEach(w=>{const zone=sortState[w];const chip=makeChip(w);if(zone==='bank')bank.appendChild(chip);else document.getElementById('zone-'+zone).appendChild(chip);});}
+function makeChip(word){const d=document.createElement('div');d.className='chip';d.textContent=word;d.draggable=true;d.dataset.word=word;d.ondragstart=e=>e.dataTransfer.setData('text',word);d.ondblclick=()=>{sortState[word]='bank';renderSort();};return d;}
+function allowDrop(e){e.preventDefault();}
+function drop(e,zone){e.preventDefault();const word=e.dataTransfer.getData('text');sortState[word]=zone;renderSort();}
+function checkSort(){let correct=0;allSortWords.forEach(w=>{const chips=[...document.querySelectorAll('.chip')].filter(c=>c.dataset.word===w);chips.forEach(c=>{c.classList.remove('correct','wrong');if(sortState[w]!=='bank'){const ok=sortState[w]===getCorrectZone(w);c.classList.add(ok?'correct':'wrong');if(ok)correct++;}});});const sb=document.getElementById('sort-score');sb.textContent=correct+'/'+allSortWords.length;sb.className='score-badge'+(correct===allSortWords.length?' perfect':'');sb.style.display='inline-flex';}
+function getCorrectZone(w){if(WORDS.contrast.includes(w))return'contrast';if(WORDS.support.includes(w))return'support';return'cause';}
+function resetSort(){initSort();}
+
+function initFill(){const list=document.getElementById('fill-list');list.innerHTML='';document.getElementById('fill-score').style.display='none';FILL_QS.forEach((q,i)=>{const div=document.createElement('div');div.className='fill-item';const num=document.createElement('span');num.style.cssText='font-size:12px;color:var(--color-text-tertiary);min-width:18px;';num.textContent=(i+1)+'.';div.appendChild(num);const wrap=document.createElement('span');wrap.style.lineHeight='2';if(q.before)wrap.appendChild(document.createTextNode(q.before+' '));const inp=document.createElement('input');inp.type='text';inp.className='blank';inp.placeholder='____________';inp.dataset.idx=i;inp.autocomplete='off';inp.spellcheck=false;wrap.appendChild(inp);if(q.after)wrap.appendChild(document.createTextNode(' '+q.after));div.appendChild(wrap);const hint=document.createElement('div');hint.className='hint';hint.textContent=q.hint;div.appendChild(hint);list.appendChild(div);});}
+
+function checkFill(){let correct=0;FILL_QS.forEach((q,i)=>{const inp=document.querySelector(`.blank[data-idx="${i}"]`);inp.classList.remove('correct','wrong');const cat=getCategory(inp.value);const ok=cat===q.category;inp.classList.add(ok?'correct':'wrong');if(ok)correct++;});const sb=document.getElementById('fill-score');sb.textContent=correct+'/'+FILL_QS.length;sb.className='score-badge'+(correct===FILL_QS.length?' perfect':'');sb.style.display='inline-flex';}
+function resetFill(){initFill();}
+
+function initMatch(){const list=document.getElementById('match-list');list.innerHTML='';document.getElementById('match-score').style.display='none';const opts=['contrasting','supporting','cause/effect'];MATCH_QS.forEach((q,i)=>{const div=document.createElement('div');div.className='fill-item';div.style.gap='10px';const num=document.createElement('span');num.style.cssText='font-size:12px;color:var(--color-text-tertiary);min-width:18px;';num.textContent=(i+1)+'.';div.appendChild(num);const word=document.createElement('span');word.style.cssText='font-weight:500;font-size:14px;min-width:110px;';word.textContent='"'+q.word+'"';div.appendChild(word);const arrow=document.createElement('span');arrow.style.color='var(--color-text-tertiary)';arrow.textContent='→';div.appendChild(arrow);const sel=document.createElement('select');sel.className='match-select';sel.dataset.idx=i;const def=document.createElement('option');def.value='';def.textContent='choose…';sel.appendChild(def);opts.forEach(o=>{const op=document.createElement('option');if(o==='contrasting')op.value='contrast';else if(o==='supporting')op.value='support';else op.value='cause';op.textContent=o;sel.appendChild(op);});div.appendChild(sel);list.appendChild(div);});}
+function checkMatch(){let correct=0;MATCH_QS.forEach((q,i)=>{const sel=document.querySelector(`.match-select[data-idx="${i}"]`);sel.classList.remove('correct','wrong');const ok=sel.value===q.answer;sel.classList.add(ok?'correct':'wrong');if(ok)correct++;});const sb=document.getElementById('match-score');sb.textContent=correct+'/'+MATCH_QS.length;sb.className='score-badge'+(correct===MATCH_QS.length?' perfect':'');sb.style.display='inline-flex';}
+function resetMatch(){initMatch();}
+initSort();initFill();initMatch();
+</script>
